@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隨心所欲樂團 Taiwan Adlib Band</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: light, airy, modern; the band's own TAB logotype sets the tone.
+   IDEA: the logo's parts become the page: hairline strokes, a mustard dot, magenta and teal half-discs.
+   PICTURE: the logo mark drawn large beside the band on stage.
+   COLOUR and TYPE: white ground, black hairlines, magenta #d52d80, teal #93ccd0, mustard #eabd3f; Noto Sans TC Light widely spaced like the wordmark, Jost for English.
+   LAYOUT: white bands ruled by thin black lines, one black band for members, magenta band for booking. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5f5f5f,#a9a9a9);--line:light-dark(#111111,#e8e8e8);--hair:light-dark(#e4e4e4,#2c2c2c);
+--mag:#d52d80;--teal:#93ccd0;--mus:#eabd3f;--tint:light-dark(#eef7f8,#17282a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","Jost",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,42px);letter-spacing:.14em;margin-bottom:6px}
+h2 + .en{font-family:Jost,sans-serif;font-size:15px;color:var(--soft);letter-spacing:.06em;margin:0 0 28px}
+h3{font-size:21px;font-weight:500;letter-spacing:.04em}
+p{margin:0 0 14px}
+a{color:inherit}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mark .swing{animation:none!important}}
+.band{padding:clamp(52px,7vw,100px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.note{font-size:13px;color:var(--soft);margin:-16px 0 26px}
+.rule{border-top:1px solid var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#fff;color:#111;border-bottom:1px solid #111}
+nav .wrap{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .logo{margin-right:auto;display:block;line-height:0}
+nav .logo img{height:40px;width:auto}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;font-size:15px;letter-spacing:.08em;border-radius:6px}
+nav .links a:hover,nav .links a:focus-visible{background:#f1f1f1;outline:none}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.mark{width:min(100%,280px);height:auto;display:block;margin-bottom:22px}
+.mark .swing{transform-origin:111px 46px;animation:swing 4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.hero h1{font-size:clamp(36px,4.4vw,58px);letter-spacing:.16em;font-weight:300;white-space:nowrap}
+.hero .en{font-family:Jost,sans-serif;font-size:clamp(19px,2.2vw,26px);letter-spacing:.05em;margin:6px 0 0}
+.hero .lead{margin:24px 0 0;max-width:30em;color:var(--soft)}
+.motto{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:.2em}
+.motto::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--mus);flex:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;text-decoration:none;font-size:16px;letter-spacing:.08em;border:1px solid var(--line)}
+.btn.solid{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.photo{position:relative;margin:0}
+.photo::before{content:"";position:absolute;width:38%;aspect-ratio:2/1;border-radius:0 0 999px 999px;background:var(--teal);right:-4%;bottom:-6%;z-index:0}
+.photo::after{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:var(--mus);left:-20px;top:-20px}
+.photo img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:4px}
+.photo figcaption{position:relative;z-index:1;font-size:13px;color:var(--soft);margin-top:10px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.stats div{padding:16px 12px 0 0}
+.stats b{display:block;font:300 clamp(34px,4.6vw,48px)/1.1 Jost,sans-serif}
+.stats span{font-size:14px;color:var(--soft)}
+.stats div:nth-child(1) b{color:var(--mag)}.stats div:nth-child(2) b{color:light-dark(#3f9aa1,var(--teal))}.stats div:nth-child(3) b{color:light-dark(#b98a10,var(--mus))}
+.awards{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.awards li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.awards b{font:500 15px/1.7 Jost,sans-serif;font-variant-numeric:tabular-nums}
+/* members */
+.members{background:#111;color:#f2f2f2}
+.members h2 + .en{color:#a9a9a9}
+.members .note{color:#8f8f8f;margin-top:0}
+.group{margin:0 0 28px;position:relative}.group img{display:block;width:100%;height:auto;border-radius:4px}
+.group::after{content:"";position:absolute;width:64px;height:64px;border-radius:50%;background:var(--mus);right:-18px;top:-22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
+.mem{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid #3a3a3a}
+.dot{width:56px;height:56px;border-radius:50%}
+.dot.half{border-radius:0 999px 999px 0;width:28px;margin-left:14px}
+.mem .role{font-size:14px;color:var(--teal);letter-spacing:.06em;margin:4px 0 8px}
+.mem p{font-size:15px;color:#cfcfcf;margin:0}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.vid{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .2s}
+.vid:hover{transform:translateY(-3px)}
+.vid:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.vid .thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
+.vid .thumb::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;right:-14%;bottom:-40%;background:#ffffff33}
+.vid .play{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}
+.vid .play::after{content:"";border-left:16px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid .tag{position:absolute;left:12px;top:10px;font:500 13px Jost,sans-serif;color:#111;background:#fff;padding:2px 10px;border-radius:999px}
+.vid .cap{padding:14px 16px 16px;font-size:15px;line-height:1.6}
+.vid .cap small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.more{margin-top:28px}
+/* works */
+.works .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,64px)}
+.albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.album svg{display:block;width:100%;aspect-ratio:1;border:1px solid var(--line)}
+.album b{display:block;margin-top:10px;font-weight:500;letter-spacing:.1em}
+.album small{color:var(--soft);font-size:14px}
+.pieces{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pieces li{padding:15px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:14px minmax(0,1fr);gap:14px}
+.pieces li::before{content:"";width:12px;height:12px;border-radius:50%;margin-top:9px;background:var(--c)}
+.pieces b{font-weight:500;font-size:18px;letter-spacing:.06em}
+.pieces span{display:block;font-size:15px;color:var(--soft)}
+/* shows */
+.shows{background:var(--tint)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.gig{position:relative;display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px;padding:16px 0}
+.gig::before{content:"";position:absolute;left:-34px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--mus)}
+.gig:first-child::before{background:var(--mag)}
+.gig .d{font:400 20px/1.3 Jost,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gig .d small{display:block;font-size:14px;color:var(--soft)}
+.gig h3{font-size:19px;font-weight:500}
+.gig .v{font-size:15px;color:var(--soft)}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tour span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px}
+/* photos */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(80%,420px);scroll-snap-align:start;margin:0}
+.gal img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 40%;display:block;border-radius:4px}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.galnav{display:flex;gap:8px;margin-top:14px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.galnav button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+/* contact */
+.contact{background:var(--mag);color:#fff;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:340px;aspect-ratio:1;border-radius:50%;background:#ffffff1f;right:-120px;top:-120px}
+.contact h2 + .en{color:#ffd6e8}
+.contact .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.card{background:#fff;color:#111;border-radius:4px;padding:8px 24px}
+.card a{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #e4e4e4;text-decoration:none;min-height:44px}
+.card a:last-child{border-bottom:0}
+.card a b{font-weight:500}
+.card a span{overflow-wrap:anywhere;font-family:Jost,"Noto Sans TC",sans-serif}
+.card a:hover span{color:var(--mag)}
+footer{background:#fff;color:#111;border-top:1px solid #111}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px}
+footer img{height:36px;width:auto}
+@media(max-width:800px){
+ .hero .wrap,.about .wrap,.works .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .mark{width:180px}
+ .gig{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(max-width:440px){.awards li{grid-template-columns:minmax(0,1fr);gap:0}.hero h1{letter-spacing:.12em}.card a{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top" aria-label="隨心所欲樂團 首頁"><img src="img/logo-h.png" width="382" height="87" alt="隨心所欲樂團 Taiwan Adlib Band"></a>
+ <div class="links"><a href="#about">關於</a><a href="#members">團員</a><a href="#videos">影音</a><a href="#works">作品</a><a href="#shows">演出</a><a href="#photos">相片</a><a href="#contact">邀演</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+ <div>
+  <svg class="mark" viewBox="50 38 448 384" role="img" aria-label="隨心所欲樂團 TAB 標誌">
+   <rect x="55" y="42" width="190" height="8" fill="currentColor"/>
+   <g class="swing"><rect x="107" y="46" width="8" height="280" fill="currentColor"/><circle cx="111" cy="368" r="46" fill="#eabd3f"/></g>
+   <rect x="182" y="46" width="8" height="370" fill="currentColor"/>
+   <path d="M186 46l8-2 115 369-8 2z" fill="currentColor"/>
+   <path d="M243 42H330A93 93 0 0 1 330 228H300Z" fill="#d52d80"/>
+   <path d="M300 230H400A93 93 0 0 1 400 416H357Z" fill="#93ccd0"/>
+  </svg>
+  <h1>隨心所欲樂團</h1>
+  <p class="en">Taiwan Adlib Band</p>
+  <p class="lead">國內少見以創作與即興演奏為主軸的樂團。二胡、琵琶遇上鋼琴、電吉他、電貝斯與打擊，從族群、文化、民謠到美食，取材自臺灣這片土地。</p>
+  <div class="motto">音樂即生活，生活有音樂</div>
+  <div class="cta"><a class="btn solid" href="#contact">演出邀約</a><a class="btn" href="#videos">看演出影片</a></div>
+ </div>
+ <figure class="photo"><img src="img/hero.jpg" width="1800" height="1200" alt="隨心所欲樂團在新北萬花筒舞台演出，六位團員演奏鍵盤、二胡、電貝斯、琵琶、爵士鼓與電吉他"><figcaption>2026 新北萬花筒</figcaption></figure>
+</div></header>
+
+<section class="band about rule" id="about"><div class="wrap">
+ <div>
+  <h2>關於樂團</h2><p class="en">About</p>
+  <p>隨心所欲樂團是國內少見以創作與即興演奏為主軸的樂團。曲風多元，擅於創作，從族群、文化、民謠到美食都是靈感來源。首張全創作專輯《島國樂》一推出便受到樂界矚目；第二張全創作專輯《諸舞花》以花為主題，描繪臺灣最美的風景與文化特色。</p>
+  <p>現場演出是樂團最擅長的表現方式。招牌的《觀眾互動即興曲》把即興演奏與觀眾互動發揮得淋漓盡致，每次都是演出的最高潮。團內皆為國內知名演奏家，曾受邀於故宮南院與北院，以及臺北、基隆、新北、桃園、新竹等地文化局展演，也曾代表臺灣赴泰國、德國、奧地利與澳門演出。</p>
+  <div class="stats">
+   <div><b>12</b><span>年，創團至今（2026）</span></div>
+   <div><b>2</b><span>張全創作專輯</span></div>
+   <div><b>6</b><span>位演奏家</span></div>
+  </div>
+ </div>
+ <div>
+  <h3 style="margin-bottom:14px">獲選與肯定</h3>
+  <ul class="awards">
+   <li><b>2017–2024</b><span>臺北市藝文推廣處「文化就在巷子裡」獲選團隊</span></li>
+   <li><b>2017, 22, 24, 25</b><span>新北市文化局傑出藝文團隊</span></li>
+   <li><b>2021</b><span>文化部藝FUN線上舞台計畫《雜談故事舖》</span></li>
+   <li><b>2021</b><span>臺北市傳統藝術季《雜談故事舖》</span></li>
+   <li><b>2019</b><span>文化部歐洲巡演補助</span></li>
+   <li><b>2019</b><span>桃園市文化局藝術巡演</span></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band members" id="members"><div class="wrap">
+ <h2>團員</h2><p class="en">Members</p>
+ <figure class="group"><img src="img/group.jpg" width="1800" height="1200" alt="隨心所欲樂團六位團員大合照，穿著淺灰色西裝外套，倚著紅磚牆"></figure>
+ <p class="note">依 2026 年《隨心・造浪》節目冊的演出名單。</p>
+ <div class="grid" id="memgrid"></div>
+</div></section>
+
+<section class="band" id="videos"><div class="wrap">
+ <h2>影音</h2><p class="en">Videos</p>
+ <div class="vids" id="vids"></div>
+ <div class="more"><a class="btn" href="https://www.youtube.com/@taiwanadlib_no.1">前往 YouTube 頻道看全部影片</a></div>
+</div></section>
+
+<section class="band works rule" id="works"><div class="wrap">
+ <div>
+  <h2>專輯</h2><p class="en">Albums</p>
+  <p class="note">封面為示意圖，之後換成實際專輯封面。</p>
+  <div class="albums" id="albums"></div>
+ </div>
+ <div>
+  <h2>招牌曲目</h2><p class="en">Signature pieces</p>
+  <ul class="pieces">
+   <li style="--c:#d52d80"><div><b>《望春風》</b><span>鄧雨賢作曲，隨心所欲樂團編曲</span></div></li>
+   <li style="--c:#93ccd0"><div><b>《丟丟銅隨想曲》</b><span>臺灣民謠，隨心所欲樂團編曲</span></div></li>
+   <li style="--c:#eabd3f"><div><b>《鹽酥雞嘉年華》</b><span>隨心所欲樂團創作，把夜市美食寫進音樂裡</span></div></li>
+   <li style="--c:#111"><div><b>《觀眾互動即興曲》</b><span>每場都不一樣，由台下觀眾一起完成的即興演奏</span></div></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band shows" id="shows"><div class="wrap">
+ <h2>演出紀錄</h2><p class="en">Performances</p>
+ <div class="tl" id="gigs"></div>
+ <div class="tour"><span>2016–2019 故宮南院、北院</span><span>2019.01 泰國旅展（觀光局邀請）</span><span>2019.07 德國、奧地利巡演</span><span>2019.09 澳門文化推廣與講座</span></div>
+</div></section>
+
+<section class="band" id="photos"><div class="wrap">
+ <h2>相片</h2><p class="en">Gallery</p>
+ <div class="gal" id="gal" tabindex="0" aria-label="相片集，可左右滑動"></div>
+ <div class="galnav"><button id="prev" aria-label="上一張">‹</button><button id="next" aria-label="下一張">›</button></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <div>
+  <h2>演出邀約</h2><p class="en">Booking &amp; contact</p>
+  <p>音樂會、校園與社區巡演、企業年會、藝文節慶，或是想合作一場跨界演出，都歡迎和我們聯絡。</p>
+ </div>
+ <div class="card">
+  <a href="https://line.me/R/ti/p/@578hixgl"><b>官方 LINE</b><span>@578hixgl</span></a>
+  <a href="https://www.instagram.com/_taiwan.adlib_no.1"><b>Instagram</b><span>@_taiwan.adlib_no.1</span></a>
+  <a href="https://www.facebook.com/SuiXingSuoYuJiXingLeTuan/"><b>Facebook</b><span>隨心所欲樂團</span></a>
+  <a href="https://www.youtube.com/@taiwanadlib_no.1"><b>YouTube</b><span>@taiwanadlib_no.1</span></a>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><img src="img/logo-h.png" width="382" height="87" alt="隨心所欲樂團 Taiwan Adlib Band"><span>© 隨心所欲樂團　製作單位：圈思文化事業有限公司</span></div></footer>
+
+<script>{
+const C=["#d52d80","#93ccd0","#eabd3f"];
+const members=[
+ ["葉維仁","團長、音樂總監｜二胡","國立臺灣藝術大學中國音樂學系演奏碩士。曾任臺灣國樂團二胡專任演奏員，足跡遍及歐美亞澳十多國，曾與費玉清、吳克群等藝人同台。"],
+ ["徐瑋廷","藝術總監｜鋼琴","臺藝大中國音樂學系理論作曲組碩士。曾任神棍樂團鍵盤手，2009 年 YAMAHA 熱音大賽臺灣冠軍，並為多部劇場與脫口秀音樂劇製作音樂。"],
+ ["林修身","電吉他","臺大電機系、電子所碩士，赴美國 Musicians Institute 進修當代吉他。與 Tonic 5 發行《前行記憶》，入圍 104 年金音獎最佳爵士專輯、最佳單曲。"],
+ ["莊苑勍","琵琶","國立臺灣藝術大學中國音樂學系主修琵琶，七歲起學琴。曾參與板橋樂展琵琶協奏首演、桃園國樂節等演出。"],
+ ["余宗融","打擊","國立臺北藝術大學音樂學系碩士，橫跨西洋、中國打擊、京劇鑼鼓與北非手鼓。現為 DRUMILY 打擊樂團、狂美交響管樂團團員。"],
+ ["石哲安","電貝斯","師事陸家駿。活躍於各大 Live house 與音樂祭，曾獲 StreetVoice 見證大團特別推薦，並擔任 FIR 等藝人樂手。"]];
+document.getElementById("memgrid").innerHTML=members.map(([n,r,b],i)=>`<div class="mem"><div class="dot${i%2?" half":""}" style="background:${C[i%3]}"></div><div><h3>${n}</h3><div class="role">${r}</div><p>${b}</p></div></div>`).join("");
+const vids=[
+ ["k3abzJM_Cqw","《隨心・造浪》Feat. 蘇宥蓉、陳昭瑋","2026 慈善音樂會 長片紀錄"],
+ ["KCCsC8XP_JQ","《海海人生》","特邀演唱｜陳昭瑋"],
+ ["8DIYyaBLlYs","《我思想起》","徐瑋廷作曲"],
+ ["wLwFYC7OxAI","《望春風》","隨心所欲玩二胡 決賽音樂會"],
+ ["Xkvo5Ww07Lw","《隨心所欲》","隨心所欲玩二胡 決賽音樂會"],
+ ["2oFC845DwiQ","《查爾達斯舞曲》","隨心所欲玩二胡 決賽音樂會"],
+ ["OruirtB0T0E","《妖鳥傳說》","林修身作曲"],
+ ["2KP0d3OLClI","《孤戀花》","楊三郎作曲，官大為改編"],
+ ["S4QOXcEnQos","劇場開箱 2.0《一起去新北藝文中心》","2025 完整紀錄"]];
+document.getElementById("vids").innerHTML=vids.map(([id,t,s],i)=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}"><div class="thumb" style="background:${C[i%3]}"><span class="tag">YouTube</span><span class="play" aria-hidden="true"></span></div><div class="cap">${t}<small>${s}</small></div></a>`).join("");
+const albums=[["島國樂","首張全創作專輯",0],["諸舞花","第二張全創作專輯，以花寫臺灣",1]];
+const cover=(t,k)=>`<svg viewBox="0 0 200 200" role="img" aria-label="${t} 示意封面"><rect width="200" height="200" fill="#fff"/>${k?`<path d="M40 30h70a50 50 0 0 1 0 100H40z" fill="#d52d80"/><circle cx="150" cy="150" r="22" fill="#eabd3f"/>`:`<path d="M30 110h140a70 70 0 0 1-140 0z" fill="#93ccd0"/><circle cx="60" cy="60" r="22" fill="#eabd3f"/>`}<line x1="20" y1="20" x2="180" y2="20" stroke="#111" stroke-width="2"/><text x="20" y="186" font-size="20" fill="#111" font-family="Noto Sans TC,sans-serif" font-weight="300" letter-spacing="6">${t}</text></svg>`;
+document.getElementById("albums").innerHTML=albums.map(([t,s,k])=>`<div class="album">${cover(t,k)}<b>《${t}》</b><small>${s}</small></div>`).join("");
+const gigs=[
+ ["2026.10.09","– 10.10","新北萬花筒","新北市政府主辦的戶外藝文活動"],
+ ["2026.05.30","","《隨心・造浪》慈善音樂會","ft. 陳昭瑋、蘇宥蓉｜金瑞達企業特別贊助，善款捐助公益團體"],
+ ["2025.11.29","","臺灣金曲 1940–1950","新北市藝文中心 演奏廳"],
+ ["2025.10.29","","「隨心所欲玩二胡」2025 流行音樂大賽 決賽音樂會","主辦｜新北市藝文中心 演藝廳"],
+ ["2025.09.16","– 09.19","一起去新北藝文中心：劇場開箱 2.0","新北市藝文中心 演藝廳｜六場，帶國中小學生看見演出幕後"],
+ ["2025.09.06","17:00","2025 大孝門廣場藝文表演：臺灣金曲 1940–1950","中正紀念堂 大孝門廣場"],
+ ["2025.06.28","","雷浩斯價值投資年度藝文饗宴 feat. 隨心所欲樂團","西門紅樓 二樓劇場"]];
+document.getElementById("gigs").innerHTML=gigs.map(([d,e,t,v])=>`<div class="gig"><div class="d">${d}${e?`<small>${e}</small>`:""}</div><div><h3>${t}</h3><div class="v">${v}</div></div></div>`).join("");
+const shots=[["img/group-fun.jpg","團員合照"],["img/stage2.jpg","2026 新北萬花筒，全團演出"],["img/daxiaomen.jpg","2025 大孝門廣場藝文表演"],["img/cks-team.jpg","演出前在中正紀念堂合影"],["img/keys.jpg","演出側拍：鍵盤"]];
+const gal=document.getElementById("gal");
+gal.innerHTML=shots.map(([src,cap])=>`<figure><img src="${src}" alt="${cap}" loading="lazy" width="1100" height="733"><figcaption>${cap}</figcaption></figure>`).join("");
+const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+18;gal.scrollBy({left:d*w,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+document.getElementById("prev").onclick=()=>step(-1);document.getElementById("next").onclick=()=>step(1);
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}if(e.key==="ArrowRight"){e.preventDefault();step(1)}});
+}</script>
+</body>
+</html>
