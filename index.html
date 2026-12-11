@@ -86,6 +86,8 @@ nav .links a:hover,nav .links a:focus-visible{background:#f1f1f1;outline:none}
 .vid:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 .vid .thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
 .vid .thumb::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;right:-14%;bottom:-40%;background:#ffffff33}
+.vid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .tag,.vid .play{z-index:1}
 .vid .play{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}
 .vid .play::after{content:"";border-left:16px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
 .vid .tag{position:absolute;left:12px;top:10px;font:500 13px Jost,sans-serif;color:#111;background:#fff;padding:2px 10px;border-radius:999px}
@@ -272,7 +274,7 @@ const vids=[
  ["OruirtB0T0E","《妖鳥傳說》","林修身作曲"],
  ["2KP0d3OLClI","《孤戀花》","楊三郎作曲，官大為改編"],
  ["S4QOXcEnQos","劇場開箱 2.0《一起去新北藝文中心》","2025 完整紀錄"]];
-document.getElementById("vids").innerHTML=vids.map(([id,t,s],i)=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}"><div class="thumb" style="background:${C[i%3]}"><span class="tag">YouTube</span><span class="play" aria-hidden="true"></span></div><div class="cap">${t}<small>${s}</small></div></a>`).join("");
+document.getElementById("vids").innerHTML=vids.map(([id,t,s],i)=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}"><div class="thumb" style="background:${C[i%3]}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tag">YouTube</span><span class="play" aria-hidden="true"></span></div><div class="cap">${t}<small>${s}</small></div></a>`).join("");
 const albums=[["島國樂","首張全創作專輯",0],["諸舞花","第二張全創作專輯，以花寫臺灣",1]];
 const cover=(t,k)=>`<svg viewBox="0 0 200 200" role="img" aria-label="${t} 示意封面"><rect width="200" height="200" fill="#fff"/>${k?`<path d="M40 30h70a50 50 0 0 1 0 100H40z" fill="#d52d80"/><circle cx="150" cy="150" r="22" fill="#eabd3f"/>`:`<path d="M30 110h140a70 70 0 0 1-140 0z" fill="#93ccd0"/><circle cx="60" cy="60" r="22" fill="#eabd3f"/>`}<line x1="20" y1="20" x2="180" y2="20" stroke="#111" stroke-width="2"/><text x="20" y="186" font-size="20" fill="#111" font-family="Noto Sans TC,sans-serif" font-weight="300" letter-spacing="6">${t}</text></svg>`;
 document.getElementById("albums").innerHTML=albums.map(([t,s,k])=>`<div class="album">${cover(t,k)}<b>《${t}》</b><small>${s}</small></div>`).join("");
