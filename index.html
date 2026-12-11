@@ -263,11 +263,11 @@ footer img{height:36px;width:auto}
 const C=["#d52d80","#93ccd0","#eabd3f"];
 const members=[
  ["m-ye.jpg","葉維仁","團長、音樂總監｜二胡","國立臺灣藝術大學中國音樂學系演奏碩士。曾任臺灣國樂團二胡專任演奏員，足跡遍及歐美亞澳十多國，曾與費玉清、吳克群等藝人同台。"],
- ["","徐瑋廷","藝術總監｜鋼琴","臺藝大中國音樂學系理論作曲組碩士。曾任神棍樂團鍵盤手，2009 年 YAMAHA 熱音大賽臺灣冠軍，並為多部劇場與脫口秀音樂劇製作音樂。"],
+ ["m-hsu.jpg","徐瑋廷","藝術總監｜鋼琴","臺藝大中國音樂學系理論作曲組碩士。曾任神棍樂團鍵盤手，2009 年 YAMAHA 熱音大賽臺灣冠軍，並為多部劇場與脫口秀音樂劇製作音樂。"],
  ["m-lin.jpg","林修身","電吉他","臺大電機系、電子所碩士，赴美國 Musicians Institute 進修當代吉他。與 Tonic 5 發行《前行記憶》，入圍 104 年金音獎最佳爵士專輯、最佳單曲。"],
  ["m-zhuang.jpg","莊苑勍","琵琶","國立臺灣藝術大學中國音樂學系主修琵琶，七歲起學琴。曾參與板橋樂展琵琶協奏首演、桃園國樂節等演出。"],
  ["m-yu.jpg","余宗融","打擊","國立臺北藝術大學音樂學系碩士，橫跨西洋、中國打擊、京劇鑼鼓與北非手鼓。現為 DRUMILY 打擊樂團、狂美交響管樂團團員。"],
- ["","石哲安","電貝斯","師事陸家駿。活躍於各大 Live house 與音樂祭，曾獲 StreetVoice 見證大團特別推薦，並擔任 FIR 等藝人樂手。"]];
+ ["m-shih.jpg","石哲安","電貝斯","師事陸家駿。活躍於各大 Live house 與音樂祭，曾獲 StreetVoice 見證大團特別推薦，並擔任 FIR 等藝人樂手。"]];
 document.getElementById("memgrid").innerHTML=members.map(([f,n,r,b],i)=>`<div class="mem"><div class="pic" style="--c:${C[i%3]}">${f?`<img src="img/${f}" alt="${n}演出照" loading="lazy" width="720" height="900">`:`<div class="ph"><span>照片待補</span></div>`}</div><h3>${n}</h3><div class="role">${r}</div><p>${b}</p></div>`).join("");
 const vids=[
  ["k3abzJM_Cqw","《隨心・造浪》Feat. 蘇宥蓉、陳昭瑋","2026 慈善音樂會 長片紀錄"],
