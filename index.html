@@ -73,8 +73,14 @@ nav .links a:hover,nav .links a:focus-visible{background:#f1f1f1;outline:none}
 .members .note{color:#8f8f8f;margin-top:0}
 .group{margin:0 0 28px;position:relative}.group img{display:block;width:100%;height:auto;border-radius:4px}
 .group::after{content:"";position:absolute;width:64px;height:64px;border-radius:50%;background:var(--mus);right:-18px;top:-22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
-.mem{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid #3a3a3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px}
+.mem{padding:24px 0;border-top:1px solid #3a3a3a}
+.mem .pic{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;margin-bottom:18px;background:#1e1e1e}
+.mem .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.mem .pic .ph{position:absolute;inset:0;display:grid;place-items:center;color:#8f8f8f;font-size:14px}
+.mem .pic .ph::before{content:"";position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.9;top:22%}
+.mem .pic .ph span{position:absolute;bottom:16px}
+.mem .pic::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;right:12px;top:12px;background:var(--c)}
 .dot{width:56px;height:56px;border-radius:50%}
 .dot.half{border-radius:0 999px 999px 0;width:28px;margin-left:14px}
 .mem .role{font-size:14px;color:var(--teal);letter-spacing:.06em;margin:4px 0 8px}
@@ -97,7 +103,7 @@ nav .links a:hover,nav .links a:focus-visible{background:#f1f1f1;outline:none}
 /* works */
 .works .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,64px)}
 .albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.album svg{display:block;width:100%;aspect-ratio:1;border:1px solid var(--line)}
+.album img{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--hair)}
 .album b{display:block;margin-top:10px;font-weight:500;letter-spacing:.1em}
 .album small{color:var(--soft);font-size:14px}
 .pieces{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -213,8 +219,7 @@ footer img{height:36px;width:auto}
 <section class="band works rule" id="works"><div class="wrap">
  <div>
   <h2>專輯</h2><p class="en">Albums</p>
-  <p class="note">封面為示意圖，之後換成實際專輯封面。</p>
-  <div class="albums" id="albums"></div>
+    <div class="albums" id="albums"></div>
  </div>
  <div>
   <h2>招牌曲目</h2><p class="en">Signature pieces</p>
@@ -257,13 +262,13 @@ footer img{height:36px;width:auto}
 <script>{
 const C=["#d52d80","#93ccd0","#eabd3f"];
 const members=[
- ["葉維仁","團長、音樂總監｜二胡","國立臺灣藝術大學中國音樂學系演奏碩士。曾任臺灣國樂團二胡專任演奏員，足跡遍及歐美亞澳十多國，曾與費玉清、吳克群等藝人同台。"],
- ["徐瑋廷","藝術總監｜鋼琴","臺藝大中國音樂學系理論作曲組碩士。曾任神棍樂團鍵盤手，2009 年 YAMAHA 熱音大賽臺灣冠軍，並為多部劇場與脫口秀音樂劇製作音樂。"],
- ["林修身","電吉他","臺大電機系、電子所碩士，赴美國 Musicians Institute 進修當代吉他。與 Tonic 5 發行《前行記憶》，入圍 104 年金音獎最佳爵士專輯、最佳單曲。"],
- ["莊苑勍","琵琶","國立臺灣藝術大學中國音樂學系主修琵琶，七歲起學琴。曾參與板橋樂展琵琶協奏首演、桃園國樂節等演出。"],
- ["余宗融","打擊","國立臺北藝術大學音樂學系碩士，橫跨西洋、中國打擊、京劇鑼鼓與北非手鼓。現為 DRUMILY 打擊樂團、狂美交響管樂團團員。"],
- ["石哲安","電貝斯","師事陸家駿。活躍於各大 Live house 與音樂祭，曾獲 StreetVoice 見證大團特別推薦，並擔任 FIR 等藝人樂手。"]];
-document.getElementById("memgrid").innerHTML=members.map(([n,r,b],i)=>`<div class="mem"><div class="dot${i%2?" half":""}" style="background:${C[i%3]}"></div><div><h3>${n}</h3><div class="role">${r}</div><p>${b}</p></div></div>`).join("");
+ ["m-ye.jpg","葉維仁","團長、音樂總監｜二胡","國立臺灣藝術大學中國音樂學系演奏碩士。曾任臺灣國樂團二胡專任演奏員，足跡遍及歐美亞澳十多國，曾與費玉清、吳克群等藝人同台。"],
+ ["","徐瑋廷","藝術總監｜鋼琴","臺藝大中國音樂學系理論作曲組碩士。曾任神棍樂團鍵盤手，2009 年 YAMAHA 熱音大賽臺灣冠軍，並為多部劇場與脫口秀音樂劇製作音樂。"],
+ ["m-lin.jpg","林修身","電吉他","臺大電機系、電子所碩士，赴美國 Musicians Institute 進修當代吉他。與 Tonic 5 發行《前行記憶》，入圍 104 年金音獎最佳爵士專輯、最佳單曲。"],
+ ["m-zhuang.jpg","莊苑勍","琵琶","國立臺灣藝術大學中國音樂學系主修琵琶，七歲起學琴。曾參與板橋樂展琵琶協奏首演、桃園國樂節等演出。"],
+ ["m-yu.jpg","余宗融","打擊","國立臺北藝術大學音樂學系碩士，橫跨西洋、中國打擊、京劇鑼鼓與北非手鼓。現為 DRUMILY 打擊樂團、狂美交響管樂團團員。"],
+ ["","石哲安","電貝斯","師事陸家駿。活躍於各大 Live house 與音樂祭，曾獲 StreetVoice 見證大團特別推薦，並擔任 FIR 等藝人樂手。"]];
+document.getElementById("memgrid").innerHTML=members.map(([f,n,r,b],i)=>`<div class="mem"><div class="pic" style="--c:${C[i%3]}">${f?`<img src="img/${f}" alt="${n}演出照" loading="lazy" width="720" height="900">`:`<div class="ph"><span>照片待補</span></div>`}</div><h3>${n}</h3><div class="role">${r}</div><p>${b}</p></div>`).join("");
 const vids=[
  ["k3abzJM_Cqw","《隨心・造浪》Feat. 蘇宥蓉、陳昭瑋","2026 慈善音樂會 長片紀錄"],
  ["KCCsC8XP_JQ","《海海人生》","特邀演唱｜陳昭瑋"],
@@ -275,9 +280,8 @@ const vids=[
  ["2KP0d3OLClI","《孤戀花》","楊三郎作曲，官大為改編"],
  ["S4QOXcEnQos","劇場開箱 2.0《一起去新北藝文中心》","2025 完整紀錄"]];
 document.getElementById("vids").innerHTML=vids.map(([id,t,s],i)=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}"><div class="thumb" style="background:${C[i%3]}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="tag">YouTube</span><span class="play" aria-hidden="true"></span></div><div class="cap">${t}<small>${s}</small></div></a>`).join("");
-const albums=[["島國樂","首張全創作專輯",0],["諸舞花","第二張全創作專輯，以花寫臺灣",1]];
-const cover=(t,k)=>`<svg viewBox="0 0 200 200" role="img" aria-label="${t} 示意封面"><rect width="200" height="200" fill="#fff"/>${k?`<path d="M40 30h70a50 50 0 0 1 0 100H40z" fill="#d52d80"/><circle cx="150" cy="150" r="22" fill="#eabd3f"/>`:`<path d="M30 110h140a70 70 0 0 1-140 0z" fill="#93ccd0"/><circle cx="60" cy="60" r="22" fill="#eabd3f"/>`}<line x1="20" y1="20" x2="180" y2="20" stroke="#111" stroke-width="2"/><text x="20" y="186" font-size="20" fill="#111" font-family="Noto Sans TC,sans-serif" font-weight="300" letter-spacing="6">${t}</text></svg>`;
-document.getElementById("albums").innerHTML=albums.map(([t,s,k])=>`<div class="album">${cover(t,k)}<b>《${t}》</b><small>${s}</small></div>`).join("");
+const albums=[["島國樂","首張全創作專輯","img/album-island.jpg"],["諸舞花","第二張全創作專輯，以花寫臺灣","img/album-flower.jpg"]];
+document.getElementById("albums").innerHTML=albums.map(([t,s,f])=>`<div class="album"><img src="${f}" alt="《${t}》專輯封面" width="900" height="900" loading="lazy"><b>《${t}》</b><small>${s}</small></div>`).join("");
 const gigs=[
  ["2026.10.09","– 10.10","新北萬花筒","新北市政府主辦的戶外藝文活動"],
  ["2026.05.30","","《隨心・造浪》慈善音樂會","ft. 陳昭瑋、蘇宥蓉｜金瑞達企業特別贊助，善款捐助公益團體"],
